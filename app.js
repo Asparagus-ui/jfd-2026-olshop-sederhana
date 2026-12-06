@@ -4,13 +4,13 @@ const port = 3000
 
 let c_beranda = require('./controllers/c_beranda')
 
-app.set('view engine', 'ejs')       //setting penggunaan template engine untuk express
-app.set('views', './views_html')    //setting penggunaan folder untuk menyimpan file .ejs
+app.set('view engine', 'ejs')
+app.set('views', './views_html')
 app.use( express.urlencoded({extended:false}) )
+app.use( express.static('public') )
 
 app.get('/', c_beranda.halaman_awal)
 
-app.listen(port, () =>) {
-    console.log(`example app listening on port ${port}`);
-    
-}
+app.listen(port, () => {
+    console.log(`Example app listening on port ${port}`)
+})

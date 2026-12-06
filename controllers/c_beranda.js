@@ -1,6 +1,6 @@
 module.exports =
 {
-    halaman_utama: (req, res) => {
+    halaman_awal: (req, res) => {
         res.render('beranda/index')
     },
     
