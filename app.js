@@ -7,6 +7,7 @@ let c_beranda   = require('./controllers/c_beranda')
 let c_auth      = require('./controllers/c_auth')
 let cekLogin    = c_auth.cek_login
 let c_dashboard = require('./controllers/c_dashboard')
+let c_produk    = require('./controllers/c_produk')
 
 // settingan untuk data session login
 app.use( session({
@@ -31,6 +32,7 @@ app.get('/auth/login', c_auth.halaman_login)
 app.post('/auth/proses-login', c_auth.proses_login)
 
 app.get('/dashboard', cekLogin, c_dashboard.halaman_utama)
+app.get('/produk', cekLogin, c_produk.halaman_utama)
 
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`)
