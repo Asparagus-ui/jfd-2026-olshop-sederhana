@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,31 +10,26 @@
 </head>
 <body>
     <main class="form-signin w-100 m-auto pt-5">
-      <form>
+      <form method="post" action="/auth/proses-login">
         <img
           class="mb-4"
           src="/images/Neutral Beige Simple Aesthetic Flower Boutique Logo_20240821_221545_0000.png"
-          alt="logo toko makmur selalu"
-          height="100"
-          width=""
+          alt="logo toko jaya abadi"
+          height="150"
         />
         <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
+            <% if (req.query.notif) { %>
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              <%= req.query.notif %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <% } %>
         <div class="form-floating">
-          <input
-            type="email"
-            class="form-control"
-            id="floatingInput"
-            placeholder="name@example.com"
-          />
-          <label for="floatingInput">Email address</label>
+          <input type="text" class="form-control" name="form_username" id="floatingInput"/>
+          <label for="floatingInput">Username</label>
         </div>
         <div class="form-floating">
-          <input
-            type="password"
-            class="form-control"
-            id="floatingPassword"
-            placeholder="Password"
-          />
+          <input type="password" class="form-control" name="form_password" id="floatingPassword"/>
           <label for="floatingPassword">Password</label>
         </div>
         <button class="btn btn-primary w-100 py-2" type="submit">
